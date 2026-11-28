@@ -85,8 +85,8 @@
   .langbar{position:absolute;bottom:78px;inset-inline-end:8px;display:flex;gap:5px;z-index:70}
   .langbar button{border:1px solid #D8E3DE;background:rgba(255,255,255,.94);color:var(--green);border-radius:999px;font-size:11px;padding:4px 10px;font-family:"Noto Kufi Arabic",sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(31,78,70,.10)}
   .langbar button:active{background:var(--green);color:#fff}
-  .spk{width:20px;height:20px;min-width:20px;border-radius:50%;border:none;background:#EAF1EE;color:var(--green);display:inline-flex;align-items:center;justify-content:center;margin-inline-start:6px;padding:0;vertical-align:middle;cursor:pointer;flex:none}
-  .spk .ic{width:11px;height:11px}
+  .spk{width:28px;height:28px;min-width:28px;border-radius:50%;border:none;background:#EAF1EE;color:var(--green);display:inline-flex;align-items:center;justify-content:center;margin-inline-start:6px;padding:0;vertical-align:middle;cursor:pointer;flex:none}
+  .spk .ic{width:14px;height:14px}
   .spk:active{background:var(--sage);color:#fff}
   .toast{position:absolute;left:14px;right:14px;bottom:130px;background:#22302D;color:#fff;border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.6;text-align:center;opacity:0;transform:translateY(8px);transition:.25s;z-index:80;pointer-events:none}
   .toast.on{opacity:1;transform:none}
@@ -156,9 +156,9 @@
   <div class="progress"><i style="width:50%"></i></div>
   <h1>متى بدأت التهتهة؟</h1>
   <p class="sub">يساعدنا هذا على اختيار البرنامج المناسب، وعلى معرفة ما إذا كان الطفل يحتاج طبيبًا.</p>
-  <div class="opt" onclick="go('s-assess')"><div class="icon"><svg class="ic"><use href="#i-cal"/></svg></div><div><b>أقل من ستة أشهر</b><span>في البداية</span></div></div>
-  <div class="opt sel" onclick="go('s-assess')"><div class="icon"><svg class="ic"><use href="#i-clock"/></svg></div><div><b>من ستة أشهر إلى سنة</b><span>الأكثر شيوعًا</span></div></div>
-  <div class="opt" onclick="go('s-assess')"><div class="icon"><svg class="ic"><use href="#i-cal"/></svg></div><div><b>أكثر من سنة</b><span>مستمرة</span></div></div>
+  <div class="opt" onclick="pick(this)"><div class="icon"><svg class="ic"><use href="#i-cal"/></svg></div><div><b>أقل من ستة أشهر</b><span>في البداية</span></div></div>
+  <div class="opt sel" onclick="pick(this)"><div class="icon"><svg class="ic"><use href="#i-clock"/></svg></div><div><b>من ستة أشهر إلى سنة</b><span>الأكثر شيوعًا</span></div></div>
+  <div class="opt" onclick="pick(this)"><div class="icon"><svg class="ic"><use href="#i-cal"/></svg></div><div><b>أكثر من سنة</b><span>مستمرة</span></div></div>
   <div class="note">إذا بدأت التهتهة بعد الثالثة والنصف، أو صاحبها شد في الوجه، سيطلب التطبيق زيارة الطبيب قبل المتابعة.</div>
   <button class="btn" onclick="go('s-plan')">التالي</button>
 </section>
@@ -285,7 +285,7 @@
     <p style="font-family:'Noto Kufi Arabic';font-size:26px;color:var(--green);margin:6px 0 10px">أَرنب</p>
     <div class="row">
       <button class="btn" onclick="addCart()">قلتها بلطف</button>
-      <button class="btn ghost">أعيد المحاولة</button>
+      <button class="btn ghost" onclick="count=0;document.getElementById('cartCount').textContent='٠'">أعيد المحاولة</button>
     </div>
     <p class="sub" style="margin:10px 0 0">العربة: <span id="cartCount">٠</span> من ٨</p>
   </div>
@@ -410,7 +410,7 @@
   <div class="card">
     <h2 style="margin-top:0">خطاب المدرسة</h2>
     <p style="font-size:12.5px">ثلاثة أمور تساعد المعلم وثلاثة تضر، في صفحة واحدة جاهزة للطباعة.</p>
-    <button class="btn ghost">تنزيل ملف PDF</button>
+    <button class="btn ghost" onclick="window.print()">تنزيل ملف PDF</button>
   </div>
   <div class="note">هذا التقرير ملخص تدريب منزلي وليس تشخيصًا.</div>
 </section>
@@ -445,7 +445,7 @@
       <li>خوف واضح أو رفض الذهاب إلى المدرسة.</li>
       <li>أي علامة عصبية جديدة.</li>
     </ul>
-    <button class="btn" style="background:#C0563C">أحتاج طبيبًا</button>
+    <button class="btn" style="background:#C0563C" onclick="go('s-report')">أحتاج طبيبًا</button>
   </div>
   <div class="note">طليق لا يقدم تشخيصًا، والأرقام تقديرية.</div>
   <div class="card" style="padding:12px"><h2 style="margin:0 0 4px">قبل زيارة الطبيب</h2><p class="sub" style="margin:0">صدّر تقرير الشهر من لوحة الوالدين؛ يلخّص الجلسات والملاحظات في صفحتين تُطبع أو تُرسل.</p></div>
