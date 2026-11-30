@@ -306,11 +306,12 @@ function vSession(){
   '<div class="say">'+listenBtn(n===2?w:n===3?sent:n===4?SENTS[(S.sessions+1)%SENTS.length]:'نفس هادئ')+'</div>'+
   '<div class="row" style="justify-content:center;gap:9px;margin-top:10px">'+listenBtn(INSTR[Math.min(n,INSTR.length-1)],1)+'<span class="mut" style="text-align:center;max-width:78%">'+INSTR[Math.min(n,INSTR.length-1)]+'</span></div>'+
  '</div>'+
+ '<button class="btn" data-step="1">'+(n>=STEPS.length-1?'إنهاء الجلسة':'التالي')+'</button>'+
  STEPS.map(function(s2,k){
   var cls=k<n?'done':k===n?'on':'';
   return '<div class="step '+cls+'"><div class="n">'+(k<n?ic('check'):ar(k+1))+'</div><div class="tx"><b>'+s2[0]+'</b><span>'+s2[1]+'</span></div>'+
    (k===n?'<span class="pill t">الآن</span>':'')+'</div>';}).join('')+
- '<button class="btn" data-step="1">'+(n>=STEPS.length-1?'إنهاء الجلسة':'التالي')+'</button>'+credit()+'</main>';
+credit()+'</main>';
 }
 function vMic(){
  return head('أسجل صوتي','ثلاثون ثانية · يبقى على الجهاز','#/session')+
