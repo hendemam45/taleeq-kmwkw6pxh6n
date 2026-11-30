@@ -151,7 +151,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 var KEY='taleeq_v1';
 function load(){var s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  return Object.assign({name:'',age:5,started:false,ans:[],dialect:'ar',stars:0,done:{},steps:{},
-  sessions:0,streak:0,lastDay:'',stage:0,missionsDone:{},lessons:{},read:{},recs:0,meter:[12,10,8]},s||{});}
+  sessions:0,streak:0,lastDay:'',stage:0,missionsDone:{},lessons:{},read:{},recs:0,rates:[]},s||{});}
 var S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -353,12 +353,24 @@ function vCall(){
  '</div><div class="note">المكالمة التدريبية لا تحتاج جملًا طويلة؛ جملة واحدة تكفي في البداية.</div>'+credit()+'</main>';
 }
 function vMeter(){
- var m=S.meter, max=Math.max.apply(null,m)||1;
- return head('مقياس الطلاقة','ثلاثة أسابيع · عينة يومية ثلاثون ثانية','#/journey')+
- '<main><div class="card">'+m.map(function(v,k){
-   return '<div style="margin-bottom:12px"><div class="row"><span class="mut grow">الأسبوع '+ar(k+1)+'</span><b>'+ar(v)+'٪</b></div>'+
-   '<div class="bar" style="margin-top:6px"><i style="width:'+Math.round(v/max*100)+'%"></i></div></div>';}).join('')+
- '<p class="mut">المنحنى يقرأ الاتجاه، لا الرقم. الأرقام تقديرية وتُقرأ مع الطبيب، وليست تشخيصًا.</p></div>'+
+ var r=S.rates||[];
+ var weeks=[];
+ for(var i=0;i<r.length;i+=7){weeks.push(r.slice(i,i+7));}
+ var body;
+ if(!weeks.length){
+  body='<div class="card"><div class="h2">لم تُجمع قياسات بعد</div><p class="mut" style="margin-top:6px">بعد كل جلسة يُسأل الطفل: كيف كان كلامك؟ ويُبنى المنحنى من إجاباته هو، لا من رقم يخترعه التطبيق.</p></div>'+
+   '<button class="btn" data-go="#/session">ابدأ جلسة</button>';
+ } else {
+  body='<div class="card">'+weeks.map(function(w,k){
+   var easy=w.filter(function(x){return x===0}).length;
+   var pct=Math.round(easy/w.length*100);
+   return '<div style="margin-bottom:12px"><div class="row"><span class="mut grow">الأسبوع '+ar(k+1)+'</span><b>'+ar(pct)+'٪</b></div>'+
+   '<div class="bar" style="margin-top:6px"><i style="width:'+pct+'%"></i></div>'+
+   '<div class="mut" style="font-size:12px;margin-top:4px">'+ar(w.length)+' '+pl(w.length,'تقييم','تقييمات','تقييمًا')+' · '+ar(easy)+' «كان سهلًا»</div></div>';}).join('')+
+  '<p class="mut">النسبة هنا هي نسبة إجابات الطفل «كان سهلًا»، وليست نسبة تهتهة. الرقم السريري يُقاس مع الطبيب.</p></div>';
+ }
+ return head('سجل التقييم','من إجابات الطفل بعد كل جلسة','#/journey')+
+ '<main>'+body+
  '<div class="grid2"><div class="stat"><b>'+ar(S.sessions)+'</b><span>'+pl(S.sessions,'جلسة مكتملة','جلسات مكتملة','جلسة مكتملة')+'</span></div>'+
  '<div class="stat"><b>'+ar(S.stars)+'</b><span>'+pl(S.stars,'نجمة','نجوم','نجمة')+'</span></div></div>'+
  '<button class="btn alt" data-go="#/report">تقرير الشهر</button>'+credit()+'</main>';
@@ -369,7 +381,7 @@ function vJourney(){
    var cls=k<S.stage?'done':k===S.stage?'now':'';
    return '<div class="mnode '+cls+'"><div class="rail"><div class="dot">'+(k<S.stage?ic('check'):ar(k+1))+'</div><div class="line"></div></div>'+
    '<div class="body"><b>'+s[0]+'</b><p>'+s[1]+'</p></div></div>';}).join('')+'</div>'+
- '<button class="btn alt" data-go="#/meter">مقياس الطلاقة</button>'+credit()+'</main>';
+ '<button class="btn alt" data-go="#/meter">سجل التقييم</button>'+credit()+'</main>';
 }
 function vAch(){
  var badges=[['أول جلسة','session',S.sessions>=1],['أسبوع كامل','cal',S.streak>=7],['عشر جلسات','trophy',S.sessions>=10],
@@ -427,10 +439,9 @@ function vMission(){
  '<div class="note r">إذا لم تكتمل المهمة، نعيدها الأسبوع القادم دون لوم.</div>'+credit()+'</main>';
 }
 function vReport(){
- var m=S.meter[S.meter.length-1];
- return head('تقرير الشهر','جاهز للطبيب أو المدرسة','#/par')+
+  return head('تقرير الشهر','جاهز للطبيب أو المدرسة','#/par')+
  '<main><div class="card">'+
- [['الجلسات المكتملة',ar(S.sessions)],['نسبة التهتهة التقديرية',ar(m)+'٪'],['المهام المنفذة',ar(Object.keys(S.missionsDone).length)],
+ [['الجلسات المكتملة',ar(S.sessions)],['تقييمات الطفل',ar((S.rates||[]).length)],['المهام المنفذة',ar(Object.keys(S.missionsDone).length)],
   ['أصعب موقف',ASSESS[4].opts[S.ans[4]||0][0]],['المرحلة الحالية',STAGES[S.stage][0]]].map(function(x){
   return '<div class="row" style="padding:10px 0;border-bottom:1px solid #EEF3F2"><span class="mut grow">'+x[0]+'</span><b>'+x[1]+'</b></div>';}).join('')+
  '</div><div class="note">الأرقام تقديرية من عيّنة قصيرة، وتُقرأ مع طبيب التخاطب، وليست تشخيصًا.</div>'+
@@ -546,7 +557,7 @@ document.addEventListener('click',function(e){
  if(t=e.target.closest('[data-call]')){S.stars++;save();render();return;}
  if(t=e.target.closest('[data-mission]')){S.missionsDone[S.stage%MISSIONS.length]=1;S.stars+=2;save();render();return;}
  if(t=e.target.closest('[data-dial]')){S.dialect=t.getAttribute('data-dial');save();render();return;}
- if(t=e.target.closest('[data-rate]')){S.recs++;S.stars++;save();go('#/session');return;}
+ if(t=e.target.closest('[data-rate]')){S.rates.push(+t.getAttribute('data-rate'));S.recs++;S.stars++;save();go('#/session');return;}
  if(t=e.target.closest('[data-tool]')){window.print();return;}
  if(t=e.target.closest('#reset')){if(confirm('سيُمسح التقدّم والتسجيلات. هل تريد المتابعة؟')){localStorage.removeItem(KEY);S=load();go('#/');render();}return;}
 });
