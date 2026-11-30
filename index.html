@@ -92,6 +92,8 @@ nav.bot a.on .nic img{opacity:1}
 .listen img{width:26px;height:26px}
 .listen.on{background:var(--teal);animation:pulse 1.2s infinite}
 .listen.on img{filter:brightness(0) invert(1)}
+.listen.sm{width:38px;height:38px;box-shadow:none;background:#EEF5F3}
+.listen.sm img{width:18px;height:18px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(14,124,116,.35)}50%{box-shadow:0 0 0 12px rgba(14,124,116,0)}}
 .map{display:flex;flex-direction:column;gap:0}
 .mnode{display:flex;gap:12px;align-items:flex-start;padding-bottom:6px}
@@ -193,9 +195,9 @@ function say(txt){
  loadBuf(function(){play(id);});
  return true;
 }
-function listenBtn(txt,big){
+function listenBtn(txt,small){
  if(!hasClip(txt))return '';
- return '<button class="listen'+(big?'':'')+'" data-say="'+esc(txt)+'" aria-label="استمع">'+ic('speaker')+'</button>';
+ return '<button class="listen'+(small?' sm':'')+'" data-say="'+esc(txt)+'" aria-label="استمع">'+ic('speaker')+'</button>';
 }
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-say]');
@@ -306,8 +308,7 @@ function vSession(){
  '<div class="card"><div class="b2" style="margin-bottom:6px">'+(n===2?'الكلمة:':'الآن')+'</div>'+
   '<div class="word">'+(n===2?w:n===3?sent:n===4?SENTS[(S.sessions+1)%SENTS.length]:'نفس هادئ')+'</div>'+
   '<div class="say">'+listenBtn(n===2?w:n===3?sent:n===4?SENTS[(S.sessions+1)%SENTS.length]:'نفس هادئ')+'</div>'+
-  '<p class="mut" style="text-align:center;margin-top:10px">'+(n===2?'ابدأ الكلمة كأنك تتنفسها، ولا تدفعها.':n===5?'سجّل صوتك دقيقة، ثم اسمع نفسك.':'خطوة قصيرة، بلا استعجال.')+'</p>'+
-  '<div class="say">'+listenBtn(INSTR[Math.min(n,INSTR.length-1)])+'</div>'+
+  '<div class="row" style="justify-content:center;gap:9px;margin-top:10px">'+listenBtn(INSTR[Math.min(n,INSTR.length-1)],1)+'<span class="mut" style="text-align:center;max-width:78%">'+INSTR[Math.min(n,INSTR.length-1)]+'</span></div>'+
  '</div>'+
  '<button class="btn" data-step="1">'+(n>=STEPS.length-1?'إنهاء الجلسة':'التالي')+'</button>'+credit()+'</main>';
 }
@@ -576,4 +577,4 @@ document.addEventListener('click',function(e){if(e.target.closest('#recagain')){
 render();
 </script>
 </body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </html>
+    </html>
