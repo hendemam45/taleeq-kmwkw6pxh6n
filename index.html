@@ -220,7 +220,8 @@ function head(title,sub,back,cls){
  '<small>طليق</small><h1>'+title+'</h1>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</header>';
 }
 function credit(){return '<div class="credit"><b>إعداد ومراجعة د. هند أحمد • طبيبة تخاطب</b><br>استشيري طبيب التخاطب قبل أي تغيير في الخطة.</div>';}
-function starsChip(){return '<div class="stars">'+ic('star')+' '+ar(S.stars)+' نجمة</div>';}
+function pl(n,one,few,many){n=+n;return n===1?one:(n>=2&&n<=10?few:many);}
+function starsChip(){return '<div class="stars">'+ic('star')+' '+ar(S.stars)+' '+pl(S.stars,'نجمة','نجوم','نجمة')+'</div>';}
 /* ---- views ---- */
 function vWelcome(){
  var t=[['طفل مع أحد الوالدين','من ٣ إلى ٨ سنوات · يقود الجلسة شخص بالغ','#/name','paw','الآن'],
@@ -277,9 +278,9 @@ function vHome(){
  '<div class="hero"><div class="t">جلسة اليوم</div><div class="s">'+STEPS.length+' خطوات · عشر دقائق · المكافأة: محطة في الخريطة</div>'+
  '<div style="margin-top:14px"><button class="btn alt" data-go="#/session">لنبدأ '+ic('target')+'</button></div></div>'+
  '<div class="grid3">'+
-  '<div class="stat"><b>'+ar(S.streak)+'</b><span>أيام متتالية</span></div>'+
-  '<div class="stat"><b>'+ar(S.sessions)+'</b><span>جلسة مكتملة</span></div>'+
-  '<div class="stat"><b>'+ar(S.stars)+'</b><span>نجمة</span></div></div>'+
+  '<div class="stat"><b>'+ar(S.streak)+'</b><span>'+pl(S.streak,'يوم متتابع','أيام متتابعة','يومًا متتابعًا')+'</span></div>'+
+  '<div class="stat"><b>'+ar(S.sessions)+'</b><span>'+pl(S.sessions,'جلسة مكتملة','جلسات مكتملة','جلسة مكتملة')+'</span></div>'+
+  '<div class="stat"><b>'+ar(S.stars)+'</b><span>'+pl(S.stars,'نجمة','نجوم','نجمة')+'</span></div></div>'+
  '<button class="card tap" data-go="#/mission"><div class="row"><div class="grow"><div class="b2">مهمة الأسبوع</div>'+
   '<div class="mut">'+MISSIONS[S.stage%MISSIONS.length][0]+'</div></div>'+ic('target','ic big')+'</div></button>'+
  '<button class="card tap" data-go="#/academy"><div class="row"><div class="grow"><div class="b2">أكاديمية الوالدين</div>'+
@@ -356,8 +357,8 @@ function vMeter(){
    return '<div style="margin-bottom:12px"><div class="row"><span class="mut grow">الأسبوع '+ar(k+1)+'</span><b>'+ar(v)+'٪</b></div>'+
    '<div class="bar" style="margin-top:6px"><i style="width:'+Math.round(v/max*100)+'%"></i></div></div>';}).join('')+
  '<p class="mut">المنحنى يقرأ الاتجاه، لا الرقم. الأرقام تقديرية وتُقرأ مع الطبيب، وليست تشخيصًا.</p></div>'+
- '<div class="grid2"><div class="stat"><b>'+ar(S.sessions)+'</b><span>جلسة مكتملة</span></div>'+
- '<div class="stat"><b>'+ar(S.stars)+'</b><span>نجمة</span></div></div>'+
+ '<div class="grid2"><div class="stat"><b>'+ar(S.sessions)+'</b><span>'+pl(S.sessions,'جلسة مكتملة','جلسات مكتملة','جلسة مكتملة')+'</span></div>'+
+ '<div class="stat"><b>'+ar(S.stars)+'</b><span>'+pl(S.stars,'نجمة','نجوم','نجمة')+'</span></div></div>'+
  '<button class="btn alt" data-go="#/report">تقرير الشهر</button>'+credit()+'</main>';
 }
 function vJourney(){
@@ -375,7 +376,7 @@ function vAch(){
  '<main><div class="card"><div class="row"><div class="grow"><div class="h2">نجومك</div><p class="mut">تُجمع مع كل جلسة ومهمة.</p></div>'+starsChip()+'</div></div>'+
  '<div class="grid2">'+badges.map(function(b){
    return '<div class="tile" style="opacity:'+(b[2]?1:.45)+'"><div class="ti">'+ic(b[1])+'</div><b>'+b[0]+'</b><span>'+(b[2]?'مُنجز':'لم يُفتح بعد')+'</span></div>';}).join('')+'</div>'+
- '<div class="grid2"><div class="stat"><b>'+ar(S.sessions)+'</b><span>جلسة</span></div><div class="stat"><b>'+ar(S.streak)+'</b><span>يوم متتابع</span></div></div>'+
+ '<div class="grid2"><div class="stat"><b>'+ar(S.sessions)+'</b><span>'+pl(S.sessions,'جلسة','جلسات','جلسة')+'</span></div><div class="stat"><b>'+ar(S.streak)+'</b><span>'+pl(S.streak,'يوم متتابع','أيام متتابعة','يومًا متتابعًا')+'</span></div></div>'+
  credit()+'</main>';
 }
 function vAcademy(){
@@ -481,7 +482,7 @@ function vPar(){
  '<main><div class="card"><div class="row"><div class="grow"><div class="b2">هذا الأسبوع</div>'+
  '<p class="mut">'+ar(S.sessions)+' جلسة مكتملة · '+ar(S.stars)+' نجمة</p></div>'+starsChip()+'</div>'+
  '<div class="grid3" style="margin-top:12px"><div class="stat"><b>'+ar(S.sessions)+'</b><span>جلسة</span></div>'+
- '<div class="stat"><b>'+ar(S.streak)+'</b><span>يوم متتابع</span></div><div class="stat"><b>'+ar(Object.keys(S.missionsDone).length)+'</b><span>مهمة</span></div></div></div>'+
+ '<div class="stat"><b>'+ar(S.streak)+'</b><span>'+pl(S.streak,'يوم متتابع','أيام متتابعة','يومًا متتابعًا')+'</span></div><div class="stat"><b>'+ar(Object.keys(S.missionsDone).length)+'</b><span>'+pl(Object.keys(S.missionsDone).length,'مهمة','مهام','مهمة')+'</span></div></div></div>'+
  [['#/academy','bulb','أكاديمية الوالدين',ar(ACADEMY.length)+' درسًا قصيرًا'],
   ['#/stories','book','القصص الاجتماعية',ar(STORIES.length)+' قصة قصيرة'],
   ['#/report','clipboard','التقارير','تقرير شهري · تقرير للطبيب'],
