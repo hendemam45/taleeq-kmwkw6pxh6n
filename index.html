@@ -251,7 +251,7 @@ function vPlan(){
 function vHome(){
  if(!S.name)return vName();
  var st=STAGES[S.stage]||STAGES[0];
- return head('مرحبًا يا '+esc(S.name),'الأسبوع '+ar(Math.min(12,S.stage+1))+' · المرحلة: '+st[0]+' · الصوت: '+dialName())+
+ return head('مرحبًا يا '+esc(S.name),'الأسبوع '+ar(Math.min(12,S.stage+1))+' · التركيز: '+st[0]+' · الصوت: '+dialName())+
  '<main>'+
  '<div class="hero"><div class="t">جلسة اليوم</div><div class="s">'+STEPS.length+' خطوات · عشر دقائق · المكافأة: محطة في الخريطة</div>'+
  '<div style="margin-top:14px"><button class="btn alt" data-go="#/session">لنبدأ '+ic('target')+'</button></div></div>'+
@@ -554,4 +554,4 @@ document.addEventListener('click',function(e){if(e.target.closest('#recagain')){
 render();
 </script>
 </body>
-</html>
+    </html>
