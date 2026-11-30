@@ -364,10 +364,9 @@ function vMeter(){
   body='<div class="card">'+weeks.map(function(w,k){
    var easy=w.filter(function(x){return x===0}).length;
    var pct=Math.round(easy/w.length*100);
-   return '<div style="margin-bottom:12px"><div class="row"><span class="mut grow">الأسبوع '+ar(k+1)+'</span><b>'+ar(pct)+'٪</b></div>'+
-   '<div class="bar" style="margin-top:6px"><i style="width:'+pct+'%"></i></div>'+
-   '<div class="mut" style="font-size:12px;margin-top:4px">'+ar(w.length)+' '+pl(w.length,'تقييم','تقييمات','تقييمًا')+' · '+ar(easy)+' «كان سهلًا»</div></div>';}).join('')+
-  '<p class="mut">النسبة هنا هي نسبة إجابات الطفل «كان سهلًا»، وليست نسبة تهتهة. الرقم السريري يُقاس مع الطبيب.</p></div>';
+   return '<div style="margin-bottom:14px"><div class="row"><span class="mut grow">الأسبوع '+ar(k+1)+'</span><b>«كان سهلًا» '+ar(easy)+' من '+ar(w.length)+'</b></div>'+
+   '<div class="bar" style="margin-top:6px"><i style="width:'+pct+'%"></i></div></div>';}).join('')+
+  '<p class="mut">الأرقام هي عدد إجابات الطفل «كان سهلًا» من مجموع تقييماته في الأسبوع، وليست نسبة تهتهة. الرقم السريري يُقاس مع الطبيب.</p></div>';
  }
  return head('سجل التقييم','من إجابات الطفل بعد كل جلسة','#/journey')+
  '<main>'+body+
