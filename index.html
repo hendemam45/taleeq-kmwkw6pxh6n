@@ -277,7 +277,7 @@ function vHome(){
  var st=STAGES[S.stage]||STAGES[0];
  return head('مرحبًا يا '+esc(S.name),'الأسبوع '+ar(Math.min(12,S.stage+1))+' · التركيز: '+st[0]+' · الصوت: '+dialName())+
  '<main>'+
- '<div class="hero"><div class="t">جلسة اليوم</div><div class="s">'+STEPS.length+' خطوات · عشر دقائق · المكافأة: محطة في الخريطة</div>'+
+ '<div class="hero"><div class="t">جلسة اليوم</div><div class="s">'+ar(STEPS.length)+' '+pl(STEPS.length,'خطوة','خطوات','خطوة')+' · عشر دقائق · المكافأة: محطة في الخريطة</div>'+
  '<div style="margin-top:14px"><button class="btn alt" data-go="#/session">لنبدأ '+ic('target')+'</button></div></div>'+
  '<div class="grid3">'+
   '<div class="stat"><b>'+ar(S.streak)+'</b><span>'+pl(S.streak,'يوم متتابع','أيام متتابعة','يومًا متتابعًا')+'</span></div>'+
@@ -577,4 +577,4 @@ document.addEventListener('click',function(e){if(e.target.closest('#recagain')){
 render();
 </script>
 </body>
-    </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  </html>
