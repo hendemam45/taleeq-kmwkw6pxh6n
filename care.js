@@ -345,7 +345,7 @@ h+='<div class="card"><div class="b2" style="margin-bottom:6px">الآن</div><d
 h+='<button class="btn" data-step="1">'+(n>=5?'إنهاء الجلسة':'التالي')+'</button>';
 h+=T.map(function(t,k){var cls=k<n?'done':k===n?'on':'';return '<div class="step '+cls+'"><div class="n">'+(k<n&&window.ic?ic('check'):ar(k+1))+'</div><div class="tx"><b>'+t[0]+'</b><span>'+tx[k]+'</span></div>'+(k===n?'<span class="pill t">الآن</span>':'')+'</div>'}).join('');
 return h+(window.credit?credit():'')+'</main>'};
-window.vSession.__cr=1;
+window.vSession.__cr=1;try{window.render()}catch(e){}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-u6s]');if(b){e.preventDefault();e.stopPropagation();var i=+b.getAttribute('data-u6s');playClip('u6/'+UM['s'+(i+1)+'_'+dd()]+'-u6s'+(i+1)+'_'+dd()+'.mp3')}},true)}
 ready()}catch(e){}})();
 window.__care={open:open,S:function(){return S}};
