@@ -588,6 +588,7 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('click',function(e){if(e.target.closest('#recagain')){render();}});
 render();
+Promise.all([1,2,3].map(function(n){return fetch('tqart'+n+'.txt?v=1').then(function(r){return r.json()})})).then(function(a){a.forEach(function(o){for(var k in o)IC[k]=o[k]});render();}).catch(function(){});
 </script>
 </body>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   </html>
