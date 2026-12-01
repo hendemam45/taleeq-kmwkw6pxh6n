@@ -333,14 +333,14 @@ function init(){fab();setTimeout(remind,2500)}
 ;(function(){try{if(!('serviceWorker' in navigator))return;if(APP==='qamoos'||APP==='taleeq'||APP==='tawasol'){navigator.serviceWorker.register('cr-sw.js').catch(function(){})}}catch(e){}})();
 ;(function(){try{if(APP!=='taleeq')return;
 var T=[["لعب هادئ",0],["نسمع ببطء",1],["ننتظر قليلًا",2],["قصة قصيرة",3],["نحكي عن يومنا",4],["لعبة أخيرة",5]];
-function u6(){try{return window.S&&S.ans&&S.ans[0]!=null&&+S.ans[0]<=1}catch(e){return false}}
-function dd(){var d=window.S&&S.dialect;return d==='eg'?'eg':d==='gu'?'gu':'ar'}
+function u6(){try{return window.S&&window.S.ans&&window.S.ans[0]!=null&&+window.S.ans[0]<=1}catch(e){return false}}
+function dd(){var d=window.S&&window.S.dialect;return d==='eg'?'eg':d==='gu'?'gu':'ar'}
 function ready(){if(typeof window.vSession!=='function'||!window.S||typeof window.head!=='function'){return setTimeout(ready,400)}
 if(window.vSession.__cr)return;var o=window.vSession;
 window.vSession=function(){if(!u6())return o();
-var n=S.steps.today||0;if(n>5)n=5;var tx=U6;
+var n=window.S.steps.today||0;if(n>5)n=5;var tx=U6;
 function btn(i){return '<button class="listen" data-u6s="'+i+'" aria-label="استمع">'+(window.ic?ic('speaker'):'استمع')+'</button>'}
-var h=head('الجلسة '+ar(S.sessions+1),'الخطوة '+ar(n+1)+' من '+ar(6),'#/home')+'<main><div class="stepline">'+T.map(function(_,k){return '<i class="'+(k<=n?'on':'')+'"></i>'}).join('')+'</div>';
+var h=head('الجلسة '+ar(window.S.sessions+1),'الخطوة '+ar(n+1)+' من '+ar(6),'#/home')+'<main><div class="stepline">'+T.map(function(_,k){return '<i class="'+(k<=n?'on':'')+'"></i>'}).join('')+'</div>';
 h+='<div class="card"><div class="b2" style="margin-bottom:6px">الآن</div><div class="word" style="font-size:26px">'+tx[n]+'</div><div class="say">'+btn(n)+'</div><div class="row" style="justify-content:center;gap:9px;margin-top:10px"><span class="mut" style="text-align:center;max-width:78%">الوالد يقود، والطفل يلعب ويسمع. لا إجبار ولا تصحيح.</span></div></div>';
 h+='<button class="btn" data-step="1">'+(n>=5?'إنهاء الجلسة':'التالي')+'</button>';
 h+=T.map(function(t,k){var cls=k<n?'done':k===n?'on':'';return '<div class="step '+cls+'"><div class="n">'+(k<n&&window.ic?ic('check'):ar(k+1))+'</div><div class="tx"><b>'+t[0]+'</b><span>'+tx[k]+'</span></div>'+(k===n?'<span class="pill t">الآن</span>':'')+'</div>'}).join('');
