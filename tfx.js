@@ -180,3 +180,5 @@ document.addEventListener('click',function(e){
  if(a==='rem'){S.tq.rem=!S.tq.rem;save();render();return}
 });
 })();
+
+;(function(){try{var s=document.createElement('script');s.src='care.js?v=1';document.body.appendChild(s)}catch(e){}})();
