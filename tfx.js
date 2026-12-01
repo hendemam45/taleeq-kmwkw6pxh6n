@@ -28,8 +28,9 @@ st.textContent=
 document.head.appendChild(st);
 
 /* ---------- overlay helpers ---------- */
-function tqOv(html){var d=document.createElement('div');d.className='tqov';d.id='tqov';d.innerHTML='<div class="tqovc">'+html+'</div>';document.body.appendChild(d)}
+function tqOv(html){tqCloseOv();var d=document.createElement('div');d.className='tqov';d.id='tqov';d.innerHTML='<div class="tqovc">'+html+'</div>';document.body.appendChild(d)}
 function tqCloseOv(){var d=document.getElementById('tqov');if(d)d.remove()}
+window.addEventListener('hashchange',function(){tqCloseOv()});
 function tqBurst(){var cols=['#FFC83D','#15968C','#3A6FD8','#6B57C8','#E39A16','#E8735A'];var d='';for(var i=0;i<12;i++){var a=i/12*Math.PI*2,r=62+(i%3)*14;d+='<i class="tqdot" style="background:'+cols[i%6]+';--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r*.8)+'px;animation-delay:'+(i%4)*.12+'s"></i>'}
  return '<div class="tqburst">'+d+ic('star')+'</div>'}
 
