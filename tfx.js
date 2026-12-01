@@ -74,10 +74,10 @@ function tqDrawCert(cv){
  x.fillText('أتمّ مرحلة «'+nm+'» من رحلة طليق',W/2,390);
  x.fillText('المرحلة '+ar(S.stage)+' من '+ar(12),W/2,440);
  x.fillStyle='#0E7C74';x.font='700 24px Tahoma,Arial';
- x.fillText('الجلسات: '+ar(S.sessions)+'   ·   النجوم: '+ar(S.stars),W/2,510);
+ x.fillText('الجلسات: '+ar(S.sessions)+'   ·   النجوم: '+ar(S.stars),W/2,495);
  x.fillStyle='#8A99A6';x.font='700 22px Tahoma,Arial';
- var d=new Date();x.fillText(ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear()),W/2,580);
- x.fillStyle='#15968C';x.font='800 28px Tahoma,Arial';x.fillText('طُليق',W/2,H-70)}
+ var d=new Date();x.fillText(ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear()),W/2,548);
+ x.fillStyle='#15968C';x.font='800 28px Tahoma,Arial';x.fillText('طُليق',W/2,H-52)}
 function tqCertOv(){
  tqOv('<h2 style="margin:0 0 10px">شَهادة الإنجاز</h2>'+
  '<canvas id="tqcvc" class="tqcert" width="640" height="640"></canvas>'+
