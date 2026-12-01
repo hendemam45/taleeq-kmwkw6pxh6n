@@ -92,8 +92,8 @@ nav.bot a.on .nic img{opacity:1}
 .say{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
 .listen{width:56px;height:56px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;flex:none;box-shadow:var(--sh2)}
 .listen img{width:26px;height:26px}
-.listen.on{background:var(--teal);animation:pulse 1.2s infinite}
-.listen.on img{filter:brightness(0) invert(1)}
+.listen.on{background:var(--teal-l);outline:3px solid var(--teal);animation:pulse 1.2s infinite}
+.listen.on img{filter:none}
 .listen.sm{width:38px;height:38px;box-shadow:none;background:#EEF5F3}
 .listen.sm img{width:18px;height:18px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(14,124,116,.35)}50%{box-shadow:0 0 0 12px rgba(14,124,116,0)}}
@@ -324,7 +324,7 @@ function vMic(){
  '<div id="recplay" style="margin-top:10px"></div></div>'+
  '<div class="card flat"><div class="h2">بعد أن تسمع نفسك</div><p class="mut">كيف كان كلامك؟ لا توجد إجابة خاطئة.</p>'+
  [['كان سهلًا','face_happy','جارٍ الكلام بشكل طبيعي'],['توقفت قليلًا','face_smile','توقفت مرة ثم أكملت'],['كان صعبًا','face_worried','تعبت قليلًا']].map(function(x,k){
-  return '<button class="opt" data-rate="'+k+'" style="margin-top:10px"><span class="dot" style="border:0">'+ic(x[1])+'</span><span class="grow"><b style="display:block">'+x[0]+'</b><span class="mut">'+x[2]+'</span></span></button>';}).join('')+
+  return '<button class="opt" data-rate="'+k+'" style="margin-top:10px"><span class="dot" style="border:0;width:48px;height:48px">'+ic(x[1],'ic wl')+'</span><span class="grow"><b style="display:block">'+x[0]+'</b><span class="mut">'+x[2]+'</span></span></button>';}).join('')+
  '</div>'+credit()+'</main>';
 }
 function vTurtle(){
@@ -341,7 +341,7 @@ function vMarket(){
  return head('سوق الكلمات','البداية السهلة · المستوى ٢','#/home')+
  '<main><div class="card"><div class="b2">الكلمة على العربة</div>'+
  '<div class="grid2" style="margin-top:12px">'+ws.map(function(w,k){
-   return '<button class="opt" data-cart="'+k+'" style="flex-direction:column;align-items:center;gap:4px"><b style="font-size:20px">'+w+'</b>'+listenBtn(w)+'</button>';}).join('')+'</div>'+
+   return '<div class="opt" role="button" tabindex="0" data-cart="'+k+'" style="flex-direction:column;align-items:center;gap:4px"><b style="font-size:20px">'+w+'</b>'+listenBtn(w)+'</div>';}).join('')+'</div>'+
  '<p class="mut" style="margin-top:12px">قل الكلمة قبل أن تمر العربة. إذا بدأت الكلمة بلطف، تُحمَّل الكلمة على العربة.</p></div>'+
  '<button class="btn" data-star="1">قلتها بلطف '+ic('check')+'</button>'+
  '<div class="card flat"><div class="b2">القاعدة</div><p class="mut" style="margin-top:6px">لا نطلب سرعة، نطلب بداية خفيفة. التوقف مقبول، والدفع هو ما نتجنّبه.</p></div>'+credit()+'</main>';
@@ -352,7 +352,7 @@ function vCall(){
  '<main><div class="card"><div class="row"><div class="grow"><div class="b2">شخصية كرتونية</div><p class="mut">تتصل بك وتسأل سؤالًا.</p></div>'+ic('chat','ic big')+'</div>'+
  '<div class="sheet" style="margin-top:12px;background:#F2F7F6">«أهلًا، من معي؟»</div><div class="say">'+listenBtn('أهلًا، من معي؟')+'</div></div>'+
  '<div class="card"><div class="b2">اختر ردك:</div>'+
- lines.map(function(l,k){return '<button class="opt" data-call="'+k+'" style="margin-top:10px"><span class="grow"><b style="display:block">'+l[0]+'</b><span class="mut">'+l[1]+'</span></span>'+listenBtn(l[0])+'</button>';}).join('')+
+ lines.map(function(l,k){return '<div class="opt" role="button" tabindex="0" data-call="'+k+'" style="margin-top:10px"><span class="grow"><b style="display:block">'+l[0]+'</b><span class="mut">'+l[1]+'</span></span>'+listenBtn(l[0])+'</div>';}).join('')+
  '</div><div class="note">المكالمة التدريبية لا تحتاج جملًا طويلة؛ جملة واحدة تكفي في البداية.</div>'+credit()+'</main>';
 }
 function vMeter(){
@@ -556,7 +556,7 @@ document.addEventListener('click',function(e){
    S.steps.today=n+1;save();render();return;
  }
  if(t=e.target.closest('[data-star]')){S.stars++;save();go('#/ach');return;}
- if(t=e.target.closest('[data-call]')){S.stars++;save();render();return;}
+ if((t=e.target.closest('[data-call]'))&&!e.target.closest('[data-say]')){S.stars++;save();render();return;}
  if(t=e.target.closest('[data-mission]')){S.missionsDone[S.stage%MISSIONS.length]=1;S.stars+=2;save();render();return;}
  if(t=e.target.closest('[data-dial]')){S.dialect=t.getAttribute('data-dial');save();render();return;}
  if(t=e.target.closest('[data-rate]')){S.rates.push(+t.getAttribute('data-rate'));S.recs++;S.stars++;save();go('#/session');return;}
