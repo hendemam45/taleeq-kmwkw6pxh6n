@@ -20,6 +20,7 @@ html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;overflow-x:hidden;font-size:16px}
 button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
 img.ic{width:1em;height:1em;display:inline-block;vertical-align:-.16em}
+img.ic.wl{width:44px;height:44px;max-width:none}
 img.ic.big{width:2.2em;height:2.2em;vertical-align:middle}
 #app{max-width:520px;margin:0 auto;padding-bottom:calc(104px + env(safe-area-inset-bottom));min-height:100%}
 header.top{background:linear-gradient(160deg,#15968C,#0A5F59);color:#fff;border-radius:0 0 30px 30px;padding:22px 18px 24px;position:relative;box-shadow:0 8px 20px rgba(10,95,89,.18)}
@@ -230,11 +231,11 @@ function starsChip(){return '<div class="stars">'+ic('star')+' '+ar(S.stars)+' '
 function vWelcome(){
  var t=[['طفل مع أحد الوالدين','من ٣ إلى ٨ سنوات · يقود الجلسة شخص بالغ','#/name','paw','الآن'],
         ['تين','٩–١٥ سنة · المرحلة الثانية','#/soon','teddy','قريبًا'],
-        ['بالغ','١٦ سنة وأكثر','#/soon','gear','لاحقًا']];
+        ['بالغ','١٦ سنة وأكثر','#/soon','cap','لاحقًا']];
  return head('طليق','عشر دقائق يوميًا · اثنا عشر أسبوعًا')+
  '<main><div class="card"><div class="h2">من سيستخدم التطبيق؟</div>'+
  t.map(function(x){return '<button class="opt" data-go="'+x[2]+'" style="margin-top:10px">'+
-   '<span class="dot" style="border:0;display:grid;place-items:center">'+ic(x[3])+'</span>'+
+   '<span class="dot" style="border:0;display:grid;place-items:center;width:48px;height:48px;flex:none">'+ic(x[3],'ic wl')+'</span>'+
    '<span class="grow"><b style="display:block">'+x[0]+'</b><span class="mut">'+x[1]+'</span></span>'+
    '<span class="pill t">'+x[4]+'</span></button>';}).join('')+
  '</div><div class="note">طليق برنامج تدريب يكمل عمل الطبيب، وليس بديلًا عن جلسات التخاطب.</div>'+credit()+'</main>';
