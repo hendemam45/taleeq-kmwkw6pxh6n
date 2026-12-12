@@ -1,0 +1,12 @@
+{
+ "name": "طليق",
+ "short_name": "طليق",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#F5F8F7",
+ "theme_color": "#3B6FB6"
+}
